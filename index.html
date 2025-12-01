@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artisan Roast - Home</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #d4cec0;
+            color: #101010;
+            max-width: 1920px;
+            margin: 0 auto;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .page-wrapper {
+            background-color: #f5f1e6;
+        }
+
+        /* Header Navigation */
+        header {
+            background-color: transparent;
+            padding: 15px 0;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fefefd;
+            font-family: 'Cormorant Upright', serif;
+            font-size: 24px;
+            font-weight: 600;
+            text-decoration: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .logo img {
+            height: 50px;
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+
+        .logo span {
+            display: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            border: 2px solid rgba(205, 127, 50, 0.5);
+            border-radius: 30px;
+            padding: 10px 30px;
+            background-color: rgba(94, 38, 18, 0.3);
+        }
+
+        nav a {
+            color: #fefefd;
+            text-decoration: none;
+            font-family: 'Cormorant Upright', serif;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #cd7f32;
+        }
+
+        nav a.active {
+            text-decoration: underline;
+            text-underline-offset: 8px;
+            text-decoration-thickness: 2px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .social-icons a {
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-icons a img {
+            width: 28px;
+            height: 28px;
+        }
+
+        .social-icons a:hover {
+            opacity: 0.7;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(94, 38, 18, 0.85), rgba(94, 38, 18, 0.85)), url('images/hero-home.jpg');
+            background-size: cover;
+            background-position: center;
+            min-height: 700px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fefefd;
+            padding: 150px 20px 100px;
+            position: relative;
+        }
+
+        .hero-logo {
+            width: 250px;
+            margin-bottom: 50px;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 50px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        .hero h2 {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        .breadcrumb {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 24px;
+            color: #cd7f32;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 50px;
+            color: #cd7f32;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 50px;
+            color: #101010;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .bean-icon {
+            width: 60px;
+            height: 60px;
+            margin: 10px auto 20px;
+            display: block;
+            text-align: center;
+        }
+
+        .section-description {
+            font-size: 14px;
+            color: #101010;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        /* Feature Cards */
+        .feature-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            text-align: center;
+            position: relative;
+        }
+
+        .feature-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 300px;
+            background-color: rgba(94, 38, 18, 0.25);
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        .feature-card h3 {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 25px;
+            color: #101010;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: #101010;
+            line-height: 1.6;
+        }
+
+        /* Large Image Section */
+        .large-image {
+            width: 100%;
+            margin: 60px 0;
+            position: relative;
+        }
+
+        .large-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+
+        .large-image::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(94, 38, 18, 0.25);
+            pointer-events: none;
+        }
+
+        /* Menu Section */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            font-size: 18px;
+            color: #101010;
+            cursor: pointer;
+            transition: color 0.3s;
+            padding: 10px 15px;
+        }
+
+        .menu-tab.active {
+            color: #cd7f32;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        .menu-tab:hover {
+            color: #cd7f32;
+        }
+
+        /* Featured Products */
+        .featured-products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .featured-product {
+            position: relative;
+            text-align: center;
+        }
+
+        .featured-product img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .featured-product::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 280px;
+            background-color: rgba(94, 38, 18, 0.25);
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        /* Menu List (Text Only) */
+        .menu-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px 40px;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .menu-list .menu-item h4 {
+            font-size: 16px;
+            color: #101010;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .menu-list .menu-item .price {
+            font-size: 15px;
+            color: #cd7f32;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .menu-list .menu-item p {
+            font-size: 14px;
+            color: #101010;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Button */
+        .btn {
+            display: inline-block;
+            background-color: #cd7f32;
+            color: #fefefd;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: background-color 0.3s;
+            margin-top: 40px;
+        }
+
+        .btn:hover {
+            background-color: #b36b28;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(rgba(94, 38, 18, 0.85), rgba(94, 38, 18, 0.85)), url('images/testimonials-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+        }
+
+        .testimonials .section-subtitle {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 50px;
+            color: #cd7f32;
+        }
+
+        .testimonials .section-title {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 50px;
+            color: #fefefd;
+            margin-bottom: 10px;
+        }
+
+        .testimonials .bean-icon {
+            margin: 10px auto 20px;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background-color: #f5f1e6;
+            padding: 40px 35px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px dashed #cd7f32;
+            position: relative;
+        }
+
+        .testimonial-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+        }
+
+        .testimonial-author {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 18px;
+            color: #cd7f32;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-card p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #101010;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .stars {
+            color: #cd7f32;
+            font-size: 20px;
+            letter-spacing: 3px;
+        }
+
+        /* Reservation Section */
+        .reservation-form {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .reservation-form select {
+            padding: 15px 30px;
+            font-size: 16px;
+            border: 2px solid #101010;
+            border-radius: 30px;
+            background-color: #f5f1e6;
+            color: #101010;
+            cursor: pointer;
+            min-width: 200px;
+        }
+
+        .reserve-btn {
+            background-color: #cd7f32;
+            color: #fefefd;
+            padding: 15px 50px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .reserve-btn:hover {
+            background-color: #b36b28;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #5e2612;
+            color: #fefefd;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 40px;
+            margin-bottom: 20px;
+            align-items: start;
+        }
+
+        .footer-follow h3 {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 24px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .footer-social a {
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-social a img {
+            width: 32px;
+            height: 32px;
+        }
+
+        .footer-social a:hover {
+            opacity: 0.7;
+        }
+
+        .footer-center {
+            text-align: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-center .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            padding: 0;
+        }
+
+        .footer-center .logo-section img {
+            height: 60px;
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+
+        .footer-center .logo-section span {
+            display: none;
+        }
+
+        .footer-center p {
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .footer-newsletter {
+            text-align: center;
+        }
+
+        .footer-newsletter h3 {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .newsletter-form input {
+            width: 280px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+
+        .newsletter-form button {
+            background-color: #cd7f32;
+            color: #fefefd;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .newsletter-form button:hover {
+            background-color: #b36b28;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(254, 254, 253, 0.2);
+        }
+
+        .footer-bottom p {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .copyright {
+            font-size: 13px;
+            color: #cd7f32;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1, .hero h2 {
+                font-size: 40px;
+            }
+
+            .feature-cards,
+            .featured-products,
+            .menu-list,
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-subtitle {
+                font-size: 36px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo-header.png" alt="Artisan Roast">
+            </a>
+            <nav>
+                <a href="index.html" class="active">HOME</a>
+                <a href="menu.html">MENU</a>
+                <a href="shop.html">SHOP</a>
+				<a href="cart.html">CART</a>
+                <a href="contact.html">CONTACT</a>
+                <a href="faq.html">FAQ</a>
+            </nav>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><img src="images/icon-facebook.png" alt="Facebook"></a>
+                <a href="#" aria-label="Instagram"><img src="images/icon-instagram.png" alt="Instagram"></a>
+                <a href="#" aria-label="Pinterest"><img src="images/icon-pinterest.png" alt="Pinterest"></a>
+                <a href="#" aria-label="Twitter"><img src="images/icon-twitter.png" alt="Twitter"></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <img src="images/logo-hero.png" alt="Artisan Roast Logo" class="hero-logo">
+        <h1>Where Every Bean Tells A Story</h1>
+        <h2>What is yours?</h2>
+        <p class="breadcrumb">Home</p>
+    </section>
+
+    <!-- Hello Coffee Lovers Section -->
+    <section class="section">
+        <div class="container">
+            <p class="section-subtitle">Hello Coffee Lovers</p>
+            <h2 class="section-title">We Are Brewing In!</h2>
+            <img src="images/bean-icon-brown.png" alt="Coffee Bean" class="bean-icon">
+            <p class="section-description">
+                Artisan Roast has the perfect place to enjoy exceptional coffee and delicious treats with attentive service, in a cozy, inviting atmosphere. We have a warm café space, combined with an open roastery, coffee take-out counter and our lovingly curated on-site bean shop.
+            </p>
+
+            <!-- Feature Cards -->
+            <div class="feature-cards">
+                <div class="feature-card">
+                    <img src="images/small-batch.jpg" alt="Small Batch Daily Roasts">
+                    <h3>Small Batch Daily Roasts</h3>
+                    <p>Artisan Roast helps you discover a new coffee experience every day, thanks to our carefully selected beans and our passionate in-house roasters!</p>
+                </div>
+                <div class="feature-card">
+                    <img src="images/ethically-sourced.jpg" alt="Ethically Sourced">
+                    <h3>Ethically Sourced, Richly Reward</h3>
+                    <p>Our dedicated team uses sustainable practices and premium beans to create affordable, flavorful and memorable coffee experiences.</p>
+                </div>
+                <div class="feature-card">
+                    <img src="images/skilled-baristas.jpg" alt="Skilled Baristas">
+                    <h3>Skilled Baristas & Roasting</h3>
+                    <p>We assembled a team of coffee professionals that craft perfect cups and creative coffee concoctions for both casual visitors and coffee connoisseurs alike.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Large Image -->
+    <div class="large-image">
+        <img src="images/coffee-beans-latte.jpg" alt="Coffee Beans and Latte Art">
+    </div>
+
+    <!-- Menu Section -->
+    <section class="section">
+        <div class="container">
+            <p class="section-subtitle">Freshly Roasted & Brewed</p>
+            <h2 class="section-title">Discover Our Artisanals</h2>
+            <img src="images/bean-icon-brown.png" alt="Coffee Bean" class="bean-icon">
+            <p class="section-description">
+                Great coffee is a global journey. There's always something new and exciting to discover about it. You will enjoy exceptional coffees, delicious treats and a warm, inviting atmosphere here.
+            </p>
+
+            <!-- Menu Tabs -->
+            <div class="menu-tabs">
+                <span class="menu-tab active">Daily Hits</span>
+                <span class="menu-tab">Hot Selection</span>
+                <span class="menu-tab">Cold Brew</span>
+                <span class="menu-tab">Pastries</span>
+                <span class="menu-tab">Snacks</span>
+            </div>
+
+            <!-- Featured Products with Images -->
+            <div class="featured-products">
+                <div class="featured-product">
+                    <img src="images/signature-house-blend.jpg" alt="Signature House Blend">
+                </div>
+                <div class="featured-product">
+                    <img src="images/honey-cinnamon-latte.jpg" alt="Honey Cinnamon Latte">
+                </div>
+                <div class="featured-product">
+                    <img src="images/maple-pecan-latte.jpg" alt="Maple Pecan Latte">
+                </div>
+            </div>
+
+            <!-- Menu List (Text Only) -->
+            <div class="menu-list">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4>Signature House Blend</h4>
+                        <span class="price">$4.95</span>
+                    </div>
+                    <p>Medium roast with notes of chocolate, caramel & light citrus finish.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4>Honey Cinnamon Latte</h4>
+                        <span class="price">$5.95</span>
+                    </div>
+                    <p>Espresso, steamed milk, local honey & a sprinkle of cinnamon.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4>Maple Pecan Latte</h4>
+                        <span class="price">$6.25</span>
+                    </div>
+                    <p>Espresso with steamed milk, pure maple syrup & toasted pecan flavor, light citrus finish.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4>Ethiopian Yirgacheffe</h4>
+                        <span class="price">$5.50</span>
+                    </div>
+                    <p>Light roast with bright acidity, floral aroma & fruity berry notes.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4>Mocha Delight</h4>
+                        <span class="price">$5.75</span>
+                    </div>
+                    <p>The best espresso with steamed milk & premium dark chocolate.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4>Perfect Cortado</h4>
+                        <span class="price">$4.75</span>
+                    </div>
+                    <p>Equal parts double espresso and velvety steamed milk, perfectly balanced.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4>Pour Over Selection</h4>
+                        <span class="price">$6.25</span>
+                    </div>
+                    <p>Rotating single-origin beans, hand-poured for the maximum flavor extraction.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4>Smooth Cold Brew</h4>
+                        <span class="price">$4.95</span>
+                    </div>
+                    <p>Steeped for 18 hours, smooth with low acidity & very rich flavor.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4>Single-Origin Flight</h4>
+                        <span class="price">$8.95</span>
+                    </div>
+                    <p>Sample three different single-origin coffees side by side, served with tasting notes.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4>Classic Cappuccino</h4>
+                        <span class="price">$5.25</span>
+                    </div>
+                    <p>Double espresso with velvety steamed milk & perfect microfoam.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4>Nitro Cold Brew</h4>
+                        <span class="price">$5.50</span>
+                    </div>
+                    <p>Cold brew infused with nitrogen for an extra creamy, stout-like texture.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4>Artisan Croissant</h4>
+                        <span class="price">$3.95</span>
+                    </div>
+                    <p>Buttery, flaky croissant baked fresh daily in our secret bakery.</p>
+                </div>
+            </div>
+
+            <a href="menu.html" class="btn">DISCOVER FULL MENU</a>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <p class="section-subtitle">Testimonials</p>
+            <h2 class="section-title">Happy Customers</h2>
+            <img src="images/bean-icon-bronze.png" alt="Coffee Bean" class="bean-icon">
+
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <img src="images/bean-icon-bronze.png" alt="Coffee Bean" class="testimonial-icon">
+                    <p class="testimonial-author">Sarah Rodriguez</p>
+                    <p>I don't like coffee that's too pretentious; it makes me think the roaster is focusing on trends rather than taste. This place gets it just right - exceptional coffee without the attitude.</p>
+                    <div class="stars">★ ★ ★ ★ ★</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="images/bean-icon-bronze.png" alt="Coffee Bean" class="testimonial-icon">
+                    <p class="testimonial-author">Emma Thompson</p>
+                    <p>What I've enjoyed most is discovering new coffee origins with baristas who have a genuine passion for the craft and love sharing their knowledge. Great coffee truly is a global journey.</p>
+                    <div class="stars">★ ★ ★ ★ ★</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="images/bean-icon-bronze.png" alt="Coffee Bean" class="testimonial-icon">
+                    <p class="testimonial-author">Michael Chen</p>
+                    <p>In a world of rushed coffee chains, we need places like this. The beans are ethically sourced, the roasting is done with care, and you can taste the difference in every cup. A return to real, authentic coffee.</p>
+                    <div class="stars">★ ★ ★ ★ ★</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section class="section">
+        <div class="container">
+            <p class="section-subtitle">Reservation</p>
+            <h2 class="section-title">Reserve Your Bean Spot</h2>
+            <img src="images/bean-icon-brown.png" alt="Coffee Bean" class="bean-icon">
+            <p class="section-description">
+                Secure your favorite spot in just a few clicks! Whether you're planning a cozy morning coffee, a relaxed brunch with friends, or an evening dessert pairing, we've got the perfect table waiting for you. Check availability and reserve your coffee experience now!
+            </p>
+
+            <div class="reservation-form">
+                <select>
+                    <option>2 people</option>
+                    <option>1 person</option>
+                    <option>3 people</option>
+                    <option>4 people</option>
+                    <option>5+ people</option>
+                </select>
+                <select>
+                    <option>March 23, 2025</option>
+                </select>
+                <select>
+                    <option>8:00 PM</option>
+                    <option>9:00 AM</option>
+                    <option>10:00 AM</option>
+                    <option>11:00 AM</option>
+                    <option>12:00 PM</option>
+                    <option>1:00 PM</option>
+                    <option>6:00 PM</option>
+                    <option>7:00 PM</option>
+                </select>
+                <button class="reserve-btn">RESERVE</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- Follow Us Section -->
+                <div class="footer-follow">
+                    <h3>Follow Us</h3>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><img src="images/icon-facebook.png" alt="Facebook"></a>
+                        <a href="#" aria-label="Instagram"><img src="images/icon-instagram.png" alt="Instagram"></a>
+                        <a href="#" aria-label="Pinterest"><img src="images/icon-pinterest.png" alt="Pinterest"></a>
+                        <a href="#" aria-label="Twitter"><img src="images/icon-twitter.png" alt="Twitter"></a>
+                    </div>
+                </div>
+
+                <!-- Center Section with Logo -->
+                <div class="footer-center">
+                    <div class="logo-section">
+                        <img src="images/logo-footer.png" alt="Artisan Roast">
+                    </div>
+                    <p>We have the perfect place to enjoy fine coffee and great pastries with excellent service, in comfortable atmospheric surroundings. We have a cozy seating area, combined with an open kitchen concept and coffee take-out bar.</p>
+                </div>
+
+                <!-- Newsletter Section -->
+                <div class="footer-newsletter">
+                    <h3>Newsletter</h3>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button>SUBSCRIBE</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>22 Artisan St, 8555 Mesa, AZ, USA  -  001 222 333 444  -  contact@artisanroast.com</p>
+                <p class="copyright">© 2025 Artisan Roast</p>
+            </div>
+        </div>
+    </footer>
+    </div>
+</body>
+</html>

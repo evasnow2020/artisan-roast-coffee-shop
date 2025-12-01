@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Artisan Roast</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #d4cec0;
+            color: #101010;
+            max-width: 1920px;
+            margin: 0 auto;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .page-wrapper {
+            background-color: #f5f1e6;
+        }
+
+        /* Header Navigation */
+        header {
+            background-color: transparent;
+            padding: 15px 0;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: #fefefd;
+            font-family: 'Cormorant Upright', serif;
+            font-size: 24px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            border: 2px solid rgba(205, 127, 50, 0.5);
+            border-radius: 30px;
+            padding: 10px 30px;
+            background-color: rgba(94, 38, 18, 0.3);
+        }
+
+        nav a {
+            color: #fefefd;
+            text-decoration: none;
+            font-family: 'Cormorant Upright', serif;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #cd7f32;
+        }
+
+        nav a.active {
+            text-decoration: underline;
+            text-underline-offset: 8px;
+            text-decoration-thickness: 2px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            transition: opacity 0.3s;
+        }
+
+        .social-icons a img {
+            width: 28px;
+            height: 28px;
+        }
+
+        .social-icons a:hover {
+            opacity: 0.7;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(94, 38, 18, 0.85), rgba(94, 38, 18, 0.85)), url('images/hero-cart.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fefefd;
+            padding: 150px 20px 80px;
+        }
+
+        .hero h1 {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 60px;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: #cd7f32;
+        }
+
+        .hero h2 {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .breadcrumb {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 24px;
+            color: #fefefd;
+        }
+
+        .breadcrumb span {
+            color: #cd7f32;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Cart Section */
+        .cart-section {
+            padding: 80px 0;
+            background-color: #f5f1e6;
+        }
+
+        /* Cart Table */
+        .cart-table {
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .cart-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .cart-table thead {
+            background-color: #f8f6f3;
+        }
+
+        .cart-table th {
+            padding: 20px;
+            text-align: left;
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: #101010;
+            border-bottom: 2px solid #e5e1d8;
+        }
+
+        .cart-table th:last-child {
+            text-align: right;
+        }
+
+        .cart-table td {
+            padding: 25px 20px;
+            border-bottom: 1px solid #e5e1d8;
+            vertical-align: middle;
+        }
+
+        .product-cell {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .remove-btn {
+            width: 30px;
+            height: 30px;
+            background-color: #101010;
+            color: #ffffff;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            flex-shrink: 0;
+        }
+
+        .remove-btn:hover {
+            background-color: #cd7f32;
+        }
+
+        .product-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            color: #101010;
+        }
+
+        .price {
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            color: #cd7f32;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            background-color: #f8f6f3;
+            border: 1px solid #d4cec0;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            color: #cd7f32;
+        }
+
+        .qty-btn:hover {
+            background-color: #cd7f32;
+            color: #ffffff;
+            border-color: #cd7f32;
+        }
+
+        .qty-input {
+            width: 50px;
+            text-align: center;
+            border: 1px solid #d4cec0;
+            border-radius: 3px;
+            padding: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+        }
+
+        .total-price {
+            text-align: right;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: #cd7f32;
+        }
+
+        /* Coupon and Buttons Row */
+        .cart-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .coupon-section {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .coupon-input {
+            padding: 12px 20px;
+            border: 2px solid #d4cec0;
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            width: 250px;
+            background-color: #fefdfb;
+        }
+
+        .coupon-input::placeholder {
+            color: #999999;
+        }
+
+        .btn {
+            background-color: #cd7f32;
+            color: #fefefd;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #b36b28;
+        }
+
+        .btn-dark {
+            background-color: #5e2612;
+        }
+
+        .btn-dark:hover {
+            background-color: #4a1e0e;
+        }
+
+        .cart-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Bottom Section */
+        .cart-bottom {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .shipping-calculator,
+        .cart-totals {
+            background-color: #ffffff;
+            padding: 35px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #101010;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d4cec0;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #101010;
+            background-color: #ffffff;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .update-totals-btn {
+            width: auto;
+            margin-left: auto;
+            display: block;
+            margin-top: 15px;
+        }
+
+        /* Cart Totals */
+        .totals-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #e5e1d8;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+        }
+
+        .totals-row:last-child {
+            border-bottom: none;
+            padding-top: 20px;
+            margin-top: 10px;
+            border-top: 2px solid #e5e1d8;
+        }
+
+        .totals-label {
+            font-weight: 500;
+            color: #101010;
+        }
+
+        .totals-value {
+            font-weight: 600;
+            color: #101010;
+        }
+
+        .totals-row:last-child .totals-label {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .totals-row:last-child .totals-value {
+            font-size: 18px;
+            color: #cd7f32;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #5e2612;
+            color: #fefefd;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+            align-items: start;
+        }
+
+        .footer-follow,
+        .footer-newsletter {
+            text-align: center;
+        }
+
+        .footer-follow h3,
+        .footer-newsletter h3 {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .footer-social a img {
+            width: 28px;
+            height: 28px;
+            transition: opacity 0.3s;
+        }
+
+        .footer-social a:hover img {
+            opacity: 0.7;
+        }
+
+        .footer-center {
+            text-align: center;
+        }
+
+        .logo-section {
+            margin-bottom: 20px;
+        }
+
+        .logo-section img {
+            height: 60px;
+        }
+
+        .footer-center p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #fefefd;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .newsletter-form input {
+            width: 100%;
+            max-width: 300px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .newsletter-form input::placeholder {
+            text-align: center;
+        }
+
+        .newsletter-form button {
+            background-color: #cd7f32;
+            color: #fefefd;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .newsletter-form button:hover {
+            background-color: #b36b28;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(254, 254, 253, 0.2);
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+        }
+
+        .footer-bottom p {
+            margin-bottom: 5px;
+        }
+
+        .copyright {
+            margin-top: 10px;
+            color: #cd7f32;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .cart-bottom {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .hero h2 {
+                font-size: 30px;
+            }
+
+            .cart-table {
+                overflow-x: auto;
+            }
+
+            .cart-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .coupon-section,
+            .cart-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-center {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo-header.png" alt="Artisan Roast">
+            </a>
+            <nav>
+                <a href="index.html">HOME</a>
+                <a href="menu.html">MENU</a>
+                <a href="shop.html" >SHOP</a>
+				 <a href="cart.html" class="active">CART</a>
+                <a href="contact.html">CONTACT</a>
+                <a href="faq.html">FAQ</a>
+            </nav>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><img src="images/icon-facebook.png" alt="Facebook"></a>
+                <a href="#" aria-label="Instagram"><img src="images/icon-instagram.png" alt="Instagram"></a>
+                <a href="#" aria-label="Pinterest"><img src="images/icon-pinterest.png" alt="Pinterest"></a>
+                <a href="#" aria-label="Twitter"><img src="images/icon-twitter.png" alt="Twitter"></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Your Cart</h1>
+        <h2>YOUR COFFEE JOURNEY AWAITS</h2>
+        <p class="breadcrumb">Home - Shop - <span>Cart</span></p>
+    </section>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <div class="container">
+            <!-- Cart Table -->
+            <div class="cart-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="product-cell">
+                                    <button class="remove-btn">×</button>
+                                    <span class="product-name">Bali Blue Moon</span>
+                                </div>
+                            </td>
+                            <td><span class="price">$9.95</span></td>
+                            <td>
+                                <div class="quantity-controls">
+                                    <button class="qty-btn">−</button>
+                                    <input type="number" class="qty-input" value="2" min="1">
+                                    <button class="qty-btn">+</button>
+                                </div>
+                            </td>
+                            <td class="total-price">$19.90</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="product-cell">
+                                    <button class="remove-btn">×</button>
+                                    <span class="product-name">Costa Rica Reserve</span>
+                                </div>
+                            </td>
+                            <td><span class="price">$10.95</span></td>
+                            <td>
+                                <div class="quantity-controls">
+                                    <button class="qty-btn">−</button>
+                                    <input type="number" class="qty-input" value="2" min="1">
+                                    <button class="qty-btn">+</button>
+                                </div>
+                            </td>
+                            <td class="total-price">$21.90</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="product-cell">
+                                    <button class="remove-btn">×</button>
+                                    <span class="product-name">Hawaiian Kona</span>
+                                </div>
+                            </td>
+                            <td><span class="price">$11.95</span></td>
+                            <td>
+                                <div class="quantity-controls">
+                                    <button class="qty-btn">−</button>
+                                    <input type="number" class="qty-input" value="1" min="1">
+                                    <button class="qty-btn">+</button>
+                                </div>
+                            </td>
+                            <td class="total-price">$11.95</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Coupon and Cart Actions -->
+            <div class="cart-actions">
+                <div class="coupon-section">
+                    <input type="text" class="coupon-input" placeholder="Coupon Code">
+                    <button class="btn">APPLY COUPON</button>
+                </div>
+                <div class="cart-buttons">
+                    <button class="btn btn-dark">UPDATE CART</button>
+                    <button class="btn">CHECKOUT</button>
+                </div>
+            </div>
+
+            <!-- Calculate Shipping & Cart Totals -->
+            <div class="cart-bottom">
+                <!-- Shipping Calculator -->
+                <div class="shipping-calculator">
+                    <h3 class="section-title">Calculate Shipping :</h3>
+                    <div class="form-group">
+                        <select>
+                            <option>USA</option>
+                            <option>Canada</option>
+                            <option>Mexico</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <select>
+                                <option>State / County</option>
+                                <option>Arizona</option>
+                                <option>California</option>
+                                <option>Texas</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Postal Code / ZIP">
+                        </div>
+                    </div>
+                    <button class="btn update-totals-btn">UPDATE TOTALS</button>
+                </div>
+
+                <!-- Cart Totals -->
+                <div class="cart-totals">
+                    <h3 class="section-title">Cart Totals :</h3>
+                    <div class="totals-row">
+                        <span class="totals-label">Cart Subtotal :</span>
+                        <span class="totals-value">$ 53.75</span>
+                    </div>
+                    <div class="totals-row">
+                        <span class="totals-label">Total Discount:</span>
+                        <span class="totals-value">$ 0</span>
+                    </div>
+                    <div class="totals-row">
+                        <span class="totals-label">Shipping :</span>
+                        <span class="totals-value">Free Shipping</span>
+                    </div>
+                    <div class="totals-row">
+                        <span class="totals-label">Order Total :</span>
+                        <span class="totals-value">$ 53.75</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-follow">
+                    <h3>Follow Us</h3>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><img src="images/icon-facebook.png" alt="Facebook"></a>
+                        <a href="#" aria-label="Instagram"><img src="images/icon-instagram.png" alt="Instagram"></a>
+                        <a href="#" aria-label="Pinterest"><img src="images/icon-pinterest.png" alt="Pinterest"></a>
+                        <a href="#" aria-label="Twitter"><img src="images/icon-twitter.png" alt="Twitter"></a>
+                    </div>
+                </div>
+
+                <div class="footer-center">
+                    <div class="logo-section">
+                        <img src="images/logo-footer.png" alt="Artisan Roast">
+                    </div>
+                    <p>We have the perfect place to enjoy fine coffee and great pastries with excellent service, in comfortable atmospheric surroundings. We have a cozy seating area, combined with an open kitchen concept and coffee take-out bar.</p>
+                </div>
+
+                <div class="footer-newsletter">
+                    <h3>Newsletter</h3>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button>SUBSCRIBE</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>22 Artisan St, 8555 Mesa, AZ, USA  -  001 222 333 444  -  contact@artisanroast.com</p>
+                <p class="copyright">© 2025 Artisan Roast</p>
+            </div>
+        </div>
+    </footer>
+    </div>
+</body>
+</html>

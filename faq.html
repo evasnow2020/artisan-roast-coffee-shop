@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Artisan Roast</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #d4cec0;
+            color: #101010;
+            max-width: 1920px;
+            margin: 0 auto;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .page-wrapper {
+            background-color: #f5f1e6;
+        }
+
+        /* Header Navigation */
+        header {
+            background-color: transparent;
+            padding: 15px 0;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: #fefefd;
+            font-family: 'Cormorant Upright', serif;
+            font-size: 24px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            border: 2px solid rgba(205, 127, 50, 0.5);
+            border-radius: 30px;
+            padding: 10px 30px;
+            background-color: rgba(94, 38, 18, 0.3);
+        }
+
+        nav a {
+            color: #fefefd;
+            text-decoration: none;
+            font-family: 'Cormorant Upright', serif;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #cd7f32;
+        }
+
+        nav a.active {
+            text-decoration: underline;
+            text-underline-offset: 8px;
+            text-decoration-thickness: 2px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            transition: opacity 0.3s;
+        }
+
+        .social-icons a img {
+            width: 28px;
+            height: 28px;
+        }
+
+        .social-icons a:hover {
+            opacity: 0.7;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(94, 38, 18, 0.85), rgba(94, 38, 18, 0.85)), url('images/hero-faq.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fefefd;
+            padding: 150px 20px 80px;
+        }
+
+        .hero h1 {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 60px;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: #cd7f32;
+        }
+
+        .hero h2 {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .breadcrumb {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 24px;
+            color: #fefefd;
+        }
+		.breadcrumb span {
+    color: #cd7f32;
+       }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 80px 0;
+            background-color: #f5f1e6;
+        }
+
+        .faq-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+        }
+        
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .faq-item {
+            background-color: #ffffff;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .faq-question {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            color: #101010;
+            transition: background-color 0.3s;
+        }
+        
+        .faq-question:hover {
+            background-color: #f9f7f3;
+        }
+        
+        .faq-toggle {
+            width: 24px;
+            height: 24px;
+            background-color: #cd7f32;
+            color: #ffffff;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+        }
+        
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .faq-answer-content {
+            padding: 0 25px 20px 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            color: #101010;
+            line-height: 1.7;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background-color: #5e2612;
+            padding: 40px 30px;
+            border-radius: 10px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            text-align: center;
+        }
+        
+        .sidebar h3 {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 25px;
+            font-weight: 600;
+            color: #fefefd;
+            margin-bottom: 20px;
+        }
+        
+        .sidebar p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            color: #fefefd;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+        
+        .contact-btn {
+            background-color: #cd7f32;
+            color: #fefefd;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .contact-btn:hover {
+            background-color: #b36b28;
+        }
+
+       /* Footer */
+        footer {
+            background-color: #5e2612;
+            color: #fefefd;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 40px;
+            margin-bottom: 20px;
+        }
+
+        .footer-follow h3 {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 24px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .footer-social a {
+            transition: opacity 0.3s;
+        }
+
+        .footer-social a img {
+            width: 32px;
+            height: 32px;
+        }
+
+        .footer-social a:hover {
+            opacity: 0.7;
+        }
+
+        .footer-center {
+            text-align: center;
+        }
+
+        .footer-center .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .footer-center .logo-section img {
+            height: 60px;
+        }
+
+        .footer-center p {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .footer-newsletter {
+            text-align: center;
+        }
+
+        .footer-newsletter h3 {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .newsletter-form input {
+            width: 280px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+
+        .newsletter-form button {
+            background-color: #cd7f32;
+            color: #fefefd;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .newsletter-form button:hover {
+            background-color: #b36b28;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(254, 254, 253, 0.2);
+        }
+
+        .footer-bottom p {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .copyright {
+            font-size: 13px;
+            color: #cd7f32;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .hero h2 {
+                font-size: 30px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo-header.png" alt="Artisan Roast">
+            </a>
+            <nav>
+                <a href="index.html">HOME</a>
+                <a href="menu.html">MENU</a>
+				<a href="shop.html">SHOP</a>
+                <a href="cart.html">CART</a>
+                <a href="contact.html">CONTACT</a>
+                <a href="faq.html" class="active">FAQ</a>
+            </nav>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><img src="images/icon-facebook.png" alt="Facebook"></a>
+                <a href="#" aria-label="Instagram"><img src="images/icon-instagram.png" alt="Instagram"></a>
+                <a href="#" aria-label="Pinterest"><img src="images/icon-pinterest.png" alt="Pinterest"></a>
+                <a href="#" aria-label="Twitter"><img src="images/icon-twitter.png" alt="Twitter"></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Frequently Asked Questions</h1>
+        <h2>LET'S SPILL THE BEANS!</h2>
+        <p class="breadcrumb">Home - <span> FAQ</span></p>
+    </section>
+
+    <!-- FAQ Content -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="faq-container">
+                <div class="faq-list">
+                    <!-- FAQ Item 1 -->
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What are your opening hours?</span>
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                We're open Monday through Friday from 7:00 AM to 7:00 PM, Saturday from 8:00 AM to 8:00 PM, and Sunday from 8:00 AM to 6:00 PM. We're here to fuel your day, whether it's an early morning pick-me-up or a late afternoon treat!
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 2 -->
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do you offer free Wi-Fi?</span>
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Yes! We offer complimentary high-speed Wi-Fi to all our customers. Whether you're working remotely, studying, or just browsing, stay connected while you enjoy your favorite brew.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 3 -->
+                    <div class="faq-item active">
+                        <div class="faq-question">
+                            <span>Are your coffee beans ethically sourced?</span>
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Our commitment to ethical sourcing is at the heart of our business philosophy. We carefully select coffee beans from farms and cooperatives that prioritize sustainable farming practices, fair wages, and environmental stewardship. Each batch of beans we purchase can be traced back to its origin, allowing us to maintain direct relationships with farmers across coffee-growing regions in Ethiopia, Colombia, Guatemala, and Indonesia.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 4 -->
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do you accommodate dietary restrictions and preferences?</span>
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Absolutely! We offer a variety of milk alternatives including oat, almond, soy, and coconut milk at no extra charge. We also have a selection of gluten-free, vegan, and sugar-free options. Please inform our staff of any allergies or dietary requirements, and we'll be happy to accommodate you.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 5 -->
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What food options do you offer besides coffee?</span>
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                We have a delicious selection of freshly baked pastries, artisan sandwiches, salads, and seasonal soups. Our menu also features breakfast items like avocado toast, breakfast burritos, and yogurt parfaits. We work with local bakeries to ensure everything is fresh and flavorful.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 6 -->
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do you offer any loyalty or rewards program?</span>
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Yes! Join our Artisan Rewards program and earn points with every purchase. For every $1 spent, you earn 10 points. Once you reach 100 points, you'll receive a $5 credit toward your next order. Plus, you'll get exclusive offers, early access to new menu items, and a special birthday treat!
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 7 -->
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Can I book your space for private events?</span>
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Yes! We have a private event space available for bookings. It's perfect for birthday parties, business meetings, workshops, or any special gathering. The space can accommodate up to 30 guests and includes audio-visual equipment. Contact us for availability and pricing.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 8 -->
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do you sell coffee beans and equipment for home brewing?</span>
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Absolutely! We sell our freshly roasted coffee beans by the bag, available in whole bean or ground to your preference. We also carry a curated selection of brewing equipment including French presses, pour-over kits, espresso machines, grinders, and accessories. Our baristas are always happy to provide brewing tips and recommendations.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 9 -->
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do you offer gift cards?</span>
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Yes! Gift cards are available in any denomination and make the perfect gift for the coffee lover in your life. You can purchase them in-store or online. They never expire and can be used for any food, beverage, or retail purchase.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <h3>Brew a Conversation!</h3>
+                    <p>Have questions about our beans, brewing methods, or want to book our space? We're as passionate about customer service as we are about coffee. Drop us a line!</p>
+                    <a href="contact.html" class="contact-btn">CONTACT US</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-follow">
+                    <h3>Follow Us</h3>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><img src="images/icon-facebook.png" alt="Facebook"></a>
+                        <a href="#" aria-label="Instagram"><img src="images/icon-instagram.png" alt="Instagram"></a>
+                        <a href="#" aria-label="Pinterest"><img src="images/icon-pinterest.png" alt="Pinterest"></a>
+                        <a href="#" aria-label="Twitter"><img src="images/icon-twitter.png" alt="Twitter"></a>
+                    </div>
+                </div>
+
+                <div class="footer-center">
+                    <div class="logo-section">
+                        <img src="images/logo-footer.png" alt="Artisan Roast">
+                    </div>
+                    <p>We have the perfect place to enjoy fine coffee and great pastries with excellent service, in comfortable atmospheric surroundings. We have a cozy seating area, combined with an open kitchen concept and coffee take-out bar.</p>
+                </div>
+
+                <div class="footer-newsletter">
+                    <h3>Newsletter</h3>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button>SUBSCRIBE</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>22 Artisan St, 8555 Mesa, AZ, USA  -  001 222 333 444  -  contact@artisanroast.com</p>
+                <p class="copyright">© 2025 Artisan Roast</p>
+            </div>
+        </div>
+    </footer>
+    </div>
+
+    <script>
+        // FAQ Accordion functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const isActive = faqItem.classList.contains('active');
+                
+                // Close all FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

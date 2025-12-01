@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Artisan Roast</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #d4cec0;
+            color: #101010;
+            max-width: 1920px;
+            margin: 0 auto;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .page-wrapper {
+            background-color: #f5f1e6;
+        }
+
+        /* Header Navigation */
+        header {
+            background-color: transparent;
+            padding: 15px 0;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: #fefefd;
+            font-family: 'Cormorant Upright', serif;
+            font-size: 24px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            border: 2px solid rgba(205, 127, 50, 0.5);
+            border-radius: 30px;
+            padding: 10px 30px;
+            background-color: rgba(94, 38, 18, 0.3);
+        }
+
+        nav a {
+            color: #fefefd;
+            text-decoration: none;
+            font-family: 'Cormorant Upright', serif;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #cd7f32;
+        }
+
+        nav a.active {
+            text-decoration: underline;
+            text-underline-offset: 8px;
+            text-decoration-thickness: 2px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            transition: opacity 0.3s;
+        }
+
+        .social-icons a img {
+            width: 28px;
+            height: 28px;
+        }
+
+        .social-icons a:hover {
+            opacity: 0.7;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(94, 38, 18, 0.85), rgba(94, 38, 18, 0.85)), url('images/hero-contact.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fefefd;
+            padding: 150px 20px 80px;
+        }
+
+        .hero h1 {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 60px;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: #cd7f32;
+        }
+
+        .hero h2 {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .breadcrumb {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 24px;
+            color: #fefefd;
+        }
+		.breadcrumb span {
+    color: #cd7f32;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 0;
+            background-color: #f5f1e6;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .contact-info {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .contact-intro {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #101010;
+            margin-bottom: 40px;
+        }
+
+        .info-block {
+            margin-bottom: 35px;
+        }
+
+        .info-block h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: #5e2612;
+            margin-bottom: 12px;
+        }
+
+        .info-block p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #101010;
+            line-height: 1.7;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            display: grid;
+            gap: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 15px 20px;
+            border: 2px solid #d4cec0;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #101010;
+            background-color: #ffffff;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #999999;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #cd7f32;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+     
+.submit-btn {
+    background-color: #cd7f32;
+    color: #fefefd;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 15px 50px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-self: center;
+    margin-top: 20px;
+}
+
+.submit-btn:hover {
+    background-color: #b36b28;
+}
+
+       /* Footer */
+        footer {
+            background-color: #5e2612;
+            color: #fefefd;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 40px;
+            margin-bottom: 20px;
+        }
+
+        .footer-follow h3 {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 24px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .footer-social a {
+            transition: opacity 0.3s;
+        }
+
+        .footer-social a img {
+            width: 32px;
+            height: 32px;
+        }
+
+        .footer-social a:hover {
+            opacity: 0.7;
+        }
+
+        .footer-center {
+            text-align: center;
+        }
+
+        .footer-center .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .footer-center .logo-section img {
+            height: 60px;
+        }
+
+        .footer-center p {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .footer-newsletter {
+            text-align: center;
+        }
+
+        .footer-newsletter h3 {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .newsletter-form input {
+            width: 280px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+
+        .newsletter-form button {
+            background-color: #cd7f32;
+            color: #fefefd;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .newsletter-form button:hover {
+            background-color: #b36b28;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(254, 254, 253, 0.2);
+        }
+
+        .footer-bottom p {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .copyright {
+            font-size: 13px;
+            color: #cd7f32;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .hero h2 {
+                font-size: 30px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-center {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo-header.png" alt="Artisan Roast">
+            </a>
+            <nav>
+                <a href="index.html">HOME</a>
+                <a href="menu.html">MENU</a>
+                <a href="shop.html">SHOP</a>
+				<a href="cart.html">CART</a>
+                <a href="contact.html" class="active">CONTACT</a>
+                <a href="faq.html">FAQ</a>
+            </nav>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><img src="images/icon-facebook.png" alt="Facebook"></a>
+                <a href="#" aria-label="Instagram"><img src="images/icon-instagram.png" alt="Instagram"></a>
+                <a href="#" aria-label="Pinterest"><img src="images/icon-pinterest.png" alt="Pinterest"></a>
+                <a href="#" aria-label="Twitter"><img src="images/icon-twitter.png" alt="Twitter"></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Contact Form</h1>
+        <h2>BREW A CONNECTION WITH US</h2>
+        <p class="breadcrumb">Home - <span>Contact</span></p>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-content">
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <p class="contact-intro">
+                        Reach out to Artisanal Bean, where specialty coffee, cold brews, pastries, and snacks await. We'd love to hear from you! Fill out the form below to connect with our team, ask questions about our offerings, place special orders, or inquire about events. Your coffee journey begins with a simple message.
+                    </p>
+
+                    <div class="info-block">
+                        <h3>Our Address</h3>
+                        <p>22 Artisan St, 8555 Mesa, AZ,<br>United States</p>
+                    </div>
+
+                    <div class="info-block">
+                        <h3>Our Phone</h3>
+                        <p>Reservations: +1 280 888 222 888<br>Business: +1 280 888 222 889</p>
+                    </div>
+
+                    <div class="info-block">
+                        <h3>Our Email</h3>
+                        <p>General: contact@artisanbean.com<br>Shop: @artisanbean.com</p>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <form class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" placeholder="First Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Last Name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Phone">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea placeholder="Message" required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">SEND MESSAGE</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-follow">
+                    <h3>Follow Us</h3>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><img src="images/icon-facebook.png" alt="Facebook"></a>
+                        <a href="#" aria-label="Instagram"><img src="images/icon-instagram.png" alt="Instagram"></a>
+                        <a href="#" aria-label="Pinterest"><img src="images/icon-pinterest.png" alt="Pinterest"></a>
+                        <a href="#" aria-label="Twitter"><img src="images/icon-twitter.png" alt="Twitter"></a>
+                    </div>
+                </div>
+
+                <div class="footer-center">
+                    <div class="logo-section">
+                        <img src="images/logo-footer.png" alt="Artisan Roast">
+                    </div>
+                    <p>We have the perfect place to enjoy fine coffee and great pastries with excellent service, in comfortable atmospheric surroundings. We have a cozy seating area, combined with an open kitchen concept and coffee take-out bar.</p>
+                </div>
+
+                <div class="footer-newsletter">
+                    <h3>Newsletter</h3>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button>SUBSCRIBE</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>22 Artisan St, 8555 Mesa, AZ, USA  -  001 222 333 444  -  contact@artisanroast.com</p>
+                <p class="copyright">© 2025 Artisan Roast</p>
+            </div>
+        </div>
+    </footer>
+    </div>
+</body>
+</html>
